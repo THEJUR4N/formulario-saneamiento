@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f3f6f4; color: #1c2b25; margin: 0; padding: 16px; }
+main { max-width: 640px; margin: auto; }
+fieldset, .persona { border: 1px solid #c5d3cc; border-radius: 8px; background: #fff; margin: 0 0 16px; padding: 14px; }
+legend { font-weight: bold; }
+label { display: block; margin-bottom: 12px; }
+input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 16px; }
+.check { display: flex; gap: 8px; }
+.check input { width: auto; }
+button { width: 100%; padding: 12px; font-size: 16px; border: 0; border-radius: 6px; background: #1f6f50; color: #fff; }
+button:disabled { opacity: .4; }
+.quitar { background: #9b2c2c; }
+/* Modo oscuro */
+body { padding-top: 64px; }
+#tema { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border-radius: 50%; z-index: 10; }
+body.oscuro { background: #121a17; color: #e6efea; color-scheme: dark; }
+body.oscuro fieldset, body.oscuro .persona { background: #1b2621; border-color: #34463d; }
+body.oscuro input, body.oscuro select, body.oscuro textarea { background: #0f1613; color: #e6efea; border: 1px solid #47594f; }
+/* Campo con error */
+.error { outline: 3px solid #e53e3e; }
+.aviso { display: block; color: #e53e3e; margin-top: 6px; font-weight: bold; }

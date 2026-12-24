@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petición de saneamiento</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<button type="button" id="tema" aria-label="Cambiar modo claro u oscuro">🌙</button>
+<main>
+<h1>Petición de alcantarillado y saneamiento básico</h1>
+<p>Vereda de Manizales. Los campos con * son obligatorios.</p>
+<form id="f">
+  <fieldset>
+    <legend>Ubicación</legend>
+    <label>Vereda *<input name="vereda" required></label>
+    <label>Sector o finca<input name="sector"></label>
+    <label>Punto de referencia<input name="referencia"></label>
+    <label>Número de viviendas<input name="viviendas" type="number" min="1"></label>
+    <label>Número de habitantes<input name="habitantes" type="number" min="1"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Situación</legend>
+    <label>¿Cómo se manejan hoy las aguas residuales? *
+      <select name="manejo" required>
+        <option value="">Seleccione...</option>
+        <option>Pozo séptico</option>
+        <option>Descarga a quebrada o río</option>
+        <option>Descarga al terreno</option>
+        <option>Otro / no sé</option>
+      </select></label>
+    <label>Problemas observados *<textarea name="problemas" rows="4" required></textarea></label>
+    <label>Fuentes de agua cercanas<input name="fuentes"></label>
+    <label>Alternativa preferida
+      <select name="alternativa">
+        <option>Sin preferencia</option>
+        <option>Alcantarillado</option>
+        <option>Séptico individual</option>
+        <option>Séptico colectivo</option>
+      </select></label>
+  </fieldset>
+  <fieldset>
+    <legend>Solicitantes</legend>
+    <div id="lista"></div>
+    <button type="button" id="agregar">+ Agregar solicitante</button>
+  </fieldset>
+  <fieldset>
+    <legend>Evidencias</legend>
+    <label>Fotos o PDF (máximo 5 archivos de 5 MB, 10 MB en total)
+      <input type="file" id="archivos" multiple accept="image/*,application/pdf"></label>
+  </fieldset>
+  <label class="check"><input type="checkbox" required>
+    <span>Autorizo el tratamiento de estos datos para preparar y presentar este derecho de petición, y declaro que las personas incluidas lo conocen y autorizaron. * Los datos se guardan cifrados en Google Drive. (Texto provisional)</span></label>
+  <button type="submit">Enviar</button>
+  <p id="mensaje" role="status"></p>
+</form>
+</main>
+
+<template id="plantilla">
+  <div class="persona">
+    <h3></h3>
+    <label>Nombre del solicitante *<input data-campo="nombre" required></label>
+    <label>Identificación *<input data-campo="identificacion" required></label>
+    <label>Teléfono<input data-campo="telefono" type="tel"></label>
+    <label>Dirección<input data-campo="direccion"></label>
+    <label>Correo<input data-campo="correo" type="email"></label>
+    <button type="button" class="quitar">Eliminar</button>
+  </div>
+</template>
+<script src="formulario.js"></script>
+<script src="clave-publica.js"></script>
+<script src="cifrado.js"></script>
+</body>
+</html>
